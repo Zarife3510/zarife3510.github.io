@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Detective: Past Continuous + When</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Kid-friendly Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FEF3C7 50%, #FCE7F3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-fun {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .bubble-btn {
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+        }
+        .bubble-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.15);
+        }
+        .bubble-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 select-none pb-12">
+
+    <!-- Top Navigation & Header -->
+    <header class="max-w-5xl mx-auto pt-4 px-4 sm:px-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 card-shadow border-4 border-sky-300 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-14 h-14 bg-amber-400 rounded-2xl flex items-center justify-center text-3xl shadow-inner border-2 border-amber-500 animate-float">
+                    🕵️‍♂️
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-sky-700 tracking-wide">Time Detective!</h1>
+                    <p class="text-sm sm:text-base font-bold text-amber-600">Past Continuous + <span class="bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">WHEN</span> + Simple Past</p>
+                </div>
+            </div>
+
+            <!-- Mode Tabs & Sound Toggle -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button id="tab-lesson" onclick="switchTab('lesson')" class="bubble-btn px-4 sm:px-5 py-2.5 rounded-2xl font-fun font-bold text-base sm:text-lg bg-sky-500 text-white border-2 border-sky-600 flex items-center gap-2">
+                    <span>📘</span> 1. Mini-Lesson
+                </button>
+                <button id="tab-game" onclick="switchTab('game')" class="bubble-btn px-4 sm:px-5 py-2.5 rounded-2xl font-fun font-bold text-base sm:text-lg bg-white text-slate-700 border-2 border-slate-300 hover:bg-amber-50 flex items-center gap-2">
+                    <span>🎮</span> 2. Play the Game!
+                </button>
+                <button id="sound-toggle" onclick="toggleSound()" title="Toggle Sound Effects" class="bubble-btn p-2.5 rounded-2xl bg-purple-100 text-purple-700 border-2 border-purple-300 text-xl">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto mt-6 px-4 sm:px-6">
+
+        <!-- =========================================================
+             TAB 1: GRAMMAR MINI-LESSON (FOR CLASS PRESENTATION)
+             ========================================================= -->
+        <section id="section-lesson" class="space-y-6 animate-pop">
+            
+            <!-- Concept Visual Bridge Card -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border-4 border-indigo-200">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700 flex items-center gap-2">
+                        <span>⏰</span> How Does It Work?
+                    </h2>
+                    <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">Classroom Guide</span>
+                </div>
+
+                <!-- Visual Timeline -->
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center bg-slate-50 p-4 sm:p-6 rounded-2xl border-2 border-slate-200">
+                    <!-- Long Action -->
+                    <div class="md:col-span-5 bg-sky-100 border-2 border-sky-400 rounded-2xl p-4 text-center relative">
+                        <span class="inline-block bg-sky-500 text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-2">1. Long Action (In Progress)</span>
+                        <div class="text-3xl mb-1">📖 〰️〰️〰️</div>
+                        <h3 class="text-xl font-bold text-sky-900">Past Continuous</h3>
+                        <p class="text-sky-800 font-extrabold text-lg mt-1">was / were + Verb-ing</p>
+                        <p class="text-sm text-sky-700 mt-1 italic">"I was reading a book..."</p>
+                    </div>
+
+                    <!-- Bridge WHEN -->
+                    <div class="md:col-span-1 flex flex-col items-center justify-center my-1">
+                        <div class="bg-amber-400 text-slate-900 font-fun font-extrabold text-lg sm:text-xl px-3 py-2 rounded-2xl border-2 border-amber-600 shadow-md transform rotate-0 md:-rotate-3">
+                            WHEN
+                        </div>
+                        <span class="text-xs font-bold text-slate-500 mt-1">Bridge!</span>
+                    </div>
+
+                    <!-- Short Action -->
+                    <div class="md:col-span-5 bg-rose-100 border-2 border-rose-400 rounded-2xl p-4 text-center">
+                        <span class="inline-block bg-rose-500 text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-2">2. Short Action (Interrupts!)</span>
+                        <div class="text-3xl mb-1">⚡ 📱 Ring!</div>
+                        <h3 class="text-xl font-bold text-rose-900">Simple Past</h3>
+                        <p class="text-rose-800 font-extrabold text-lg mt-1">Verb-ed / Verb²</p>
+                        <p class="text-sm text-rose-700 mt-1 italic">"...when the phone rang!"</p>
+                    </div>
+                </div>
+
+                <!-- Quick Grammar Cheat Sheet -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex items-center gap-3">
+                        <div class="text-3xl">☝️</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-emerald-600 uppercase">Singular (1 Person)</p>
+                            <p class="font-bold text-slate-800 text-base sm:text-lg">I / He / She / It</p>
+                            <p class="text-emerald-700 font-extrabold">was / wasn't + V-ing</p>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-4 flex items-center gap-3">
+                        <div class="text-3xl">👨‍👩‍👧‍👦</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-purple-600 uppercase">Plural & You</p>
+                            <p class="font-bold text-slate-800 text-base sm:text-lg">You / We / They</p>
+                            <p class="text-purple-700 font-extrabold">were / weren't + V-ing</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-3">
+                        <div class="text-3xl">🎯</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-amber-600 uppercase">After "WHEN"</p>
+                            <p class="font-bold text-slate-800 text-base sm:text-lg">Simple Past (V-ed / V²)</p>
+                            <p class="text-amber-700 font-extrabold text-sm">rang, arrived, started, broke, came</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Example Cards (Affirmative, Negative, Question/Answer) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                
+                <!-- Card 1: Affirmative (+) -->
+                <div class="bg-white rounded-3xl p-5 card-shadow border-4 border-emerald-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-emerald-500 text-white font-fun font-bold px-3.5 py-1 rounded-full text-base flex items-center gap-1.5">
+                                <span>➕</span> Affirmative (+)
+                            </span>
+                            <span id="aff-counter" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">1 / 3</span>
+                        </div>
+                        <div id="aff-emoji" class="text-5xl text-center my-3 bg-emerald-50 py-4 rounded-2xl border border-emerald-200">
+                            📖 ➡️ 📱
+                        </div>
+                        <p id="aff-sentence" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug text-center min-h-[84px] flex items-center justify-center">
+                            <!-- Filled by JS -->
+                        </p>
+                    </div>
+                    <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                        <button onclick="speakCard('aff')" class="bubble-btn flex-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold py-2.5 px-3 rounded-xl border border-emerald-300 text-sm flex items-center justify-center gap-1">
+                            <span>🗣️</span> Listen
+                        </button>
+                        <button onclick="nextExample('aff')" class="bubble-btn flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-3 rounded-xl border border-emerald-600 text-sm flex items-center justify-center gap-1">
+                            <span>🔄</span> Next
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Negative (-) -->
+                <div class="bg-white rounded-3xl p-5 card-shadow border-4 border-rose-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-rose-500 text-white font-fun font-bold px-3.5 py-1 rounded-full text-base flex items-center gap-1.5">
+                                <span>➖</span> Negative (-)
+                            </span>
+                            <span id="neg-counter" class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full">1 / 3</span>
+                        </div>
+                        <div id="neg-emoji" class="text-5xl text-center my-3 bg-rose-50 py-4 rounded-2xl border border-rose-200">
+                            😴❌ ➡️ 🏠👩
+                        </div>
+                        <p id="neg-sentence" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug text-center min-h-[84px] flex items-center justify-center">
+                            <!-- Filled by JS -->
+                        </p>
+                    </div>
+                    <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                        <button onclick="speakCard('neg')" class="bubble-btn flex-1 bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold py-2.5 px-3 rounded-xl border border-rose-300 text-sm flex items-center justify-center gap-1">
+                            <span>🗣️</span> Listen
+                        </button>
+                        <button onclick="nextExample('neg')" class="bubble-btn flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-3 rounded-xl border border-rose-600 text-sm flex items-center justify-center gap-1">
+                            <span>🔄</span> Next
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Question & Answer (?) -->
+                <div class="bg-white rounded-3xl p-5 card-shadow border-4 border-amber-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-amber-500 text-white font-fun font-bold px-3.5 py-1 rounded-full text-base flex items-center gap-1.5">
+                                <span>❓</span> Question & Answer
+                            </span>
+                            <span id="qa-counter" class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">1 / 3</span>
+                        </div>
+                        <div id="qa-emoji" class="text-5xl text-center my-3 bg-amber-50 py-4 rounded-2xl border border-amber-200">
+                            ⚽ ➡️ 🌧️
+                        </div>
+                        <div class="min-h-[84px] flex flex-col items-center justify-center text-center">
+                            <p id="qa-question" class="text-base sm:text-lg font-extrabold text-slate-800 leading-snug">
+                                <!-- Filled by JS -->
+                            </p>
+                            <div id="qa-answer-box" class="mt-2">
+                                <button id="reveal-qa-btn" onclick="revealQAAnswer()" class="bg-amber-200 hover:bg-amber-300 text-amber-900 font-extrabold text-sm px-3 py-1 rounded-full border border-amber-400 transition">
+                                    👀 Click to Reveal Answer!
+                                </button>
+                                <p id="qa-answer" class="hidden text-base font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-xl border border-indigo-200 mt-1">
+                                    <!-- Filled by JS -->
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                        <button onclick="speakCard('qa')" class="bubble-btn flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2.5 px-3 rounded-xl border border-amber-300 text-sm flex items-center justify-center gap-1">
+                            <span>🗣️</span> Listen
+                        </button>
+                        <button onclick="nextExample('qa')" class="bubble-btn flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-3 rounded-xl border border-amber-600 text-sm flex items-center justify-center gap-1">
+                            <span>🔄</span> Next
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Ready to Play CTA Banner -->
+            <div class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 rounded-3xl p-6 text-white card-shadow flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-center sm:text-left">
+                    <h3 class="text-2xl font-bold">Ready to Test Your Detective Skills?</h3>
+                    <p class="text-sky-100 font-semibold">Play the 3-Round Classroom Challenge with your friends!</p>
+                </div>
+                <button onclick="switchTab('game')" class="bubble-btn bg-amber-400 hover:bg-amber-300 text-slate-900 font-fun font-extrabold text-xl px-7 py-3.5 rounded-2xl border-2 border-amber-600 flex items-center gap-2 shrink-0">
+                    <span>🚀</span> Start the Game!
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: INTERACTIVE CLASSROOM GAME
+             ========================================================= -->
+        <section id="section-game" class="hidden animate-pop">
+            
+            <!-- Game HUD (Scoreboard & Progress) -->
+            <div id="game-hud" class="bg-white rounded-3xl p-4 sm:p-5 card-shadow border-4 border-amber-300 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <!-- Round Badge -->
+                    <div class="flex items-center gap-2">
+                        <span id="round-badge" class="bg-indigo-600 text-white font-fun font-bold px-4 py-1.5 rounded-2xl text-sm sm:text-base">
+                            Round 1: Picture Clues
+                        </span>
+                        <span id="question-counter" class="font-extrabold text-slate-600 text-sm sm:text-base">
+                            Question 1 of 10
+                        </span>
+                    </div>
+
+                    <!-- Stars & Score -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-100 border-2 border-amber-400 px-4 py-1.5 rounded-2xl flex items-center gap-2">
+                            <span class="text-xl">⭐</span>
+                            <span class="font-fun font-extrabold text-amber-800 text-lg"><span id="score-display">0</span> pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden p-0.5 border border-slate-300">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-sky-500 h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Active Question Arena -->
+            <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border-4 border-sky-300">
+                <!-- Form Tag & Clue Emoji -->
+                <div class="flex flex-col items-center text-center mb-6">
+                    <span id="q-type-tag" class="px-4 py-1 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-3 bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        ➕ Affirmative (+)
+                    </span>
+                    <div id="q-emoji" class="text-6xl sm:text-7xl mb-4 bg-slate-50 px-8 py-4 rounded-3xl border-2 border-slate-200 shadow-inner">
+                        📺 ➡️ ⚡
+                    </div>
+                    <p id="q-instruction" class="text-sm sm:text-base font-bold text-indigo-600 uppercase tracking-wide mb-2">
+                        Choose the missing words!
+                    </p>
+                    <h2 id="q-prompt" class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-relaxed max-w-3xl">
+                        <!-- Question text injected here -->
+                    </h2>
+                </div>
+
+                <!-- Dynamic Interaction Area (Multiple Choice OR Word Tiles) -->
+                <div id="interaction-area" class="max-w-3xl mx-auto">
+                    <!-- Injected dynamically based on question type -->
+                </div>
+
+                <!-- Feedback Banner -->
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 text-center animate-pop max-w-2xl mx-auto">
+                    <p id="feedback-title" class="font-fun font-extrabold text-xl sm:text-2xl mb-1"></p>
+                    <p id="feedback-detail" class="font-bold text-base sm:text-lg"></p>
+                    <button id="next-q-btn" onclick="nextQuestion()" class="bubble-btn mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-fun font-bold text-lg px-8 py-3 rounded-2xl border-2 border-indigo-800 inline-flex items-center gap-2">
+                        <span>Next Question</span> <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fake-Out Ending Screen (Appears right after Question 10!) -->
+            <div id="fakeout-screen" class="hidden bg-white rounded-3xl p-6 sm:p-10 card-shadow border-4 border-sky-400 text-center animate-pop relative overflow-hidden">
+                <div id="fakeout-phase-1">
+                    <div class="text-7xl sm:text-8xl mb-4">🎉</div>
+                    <span class="bg-sky-100 text-sky-800 font-extrabold px-4 py-1.5 rounded-full text-sm uppercase tracking-wider border border-sky-300">
+                        All 10 Questions Done!
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-fun font-extrabold text-sky-700 mt-3 mb-3">
+                        Congratulations! The Game is Over!
+                    </h2>
+                    <p class="text-lg sm:text-xl font-bold text-slate-500">
+                        Calculating your final score... ⏳
+                    </p>
+                </div>
+
+                <!-- Surprise Interruption Banner -->
+                <div id="fakeout-phase-2" class="hidden mt-6 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 p-6 sm:p-8 rounded-3xl border-4 border-amber-600 text-slate-900 shadow-2xl animate-pop">
+                    <div class="text-6xl sm:text-7xl mb-2 animate-bounce">😜🚨</div>
+                    <h3 class="text-2xl sm:text-4xl font-fun font-extrabold text-white drop-shadow mb-2">
+                        Wait a minute... Just kidding!
+                    </h3>
+                    <p class="text-xl sm:text-2xl font-extrabold text-slate-900 bg-white/90 inline-block px-5 py-2.5 rounded-2xl border-2 border-amber-700 mb-5">
+                        "Okay, okay, let's add ONE MORE BONUS QUESTION!"
+                    </p>
+                    <div>
+                        <button onclick="startBonusQuestion()" class="bubble-btn bg-indigo-600 hover:bg-indigo-700 text-white font-fun font-extrabold text-xl sm:text-2xl px-8 py-4 rounded-2xl border-2 border-indigo-900 inline-flex items-center gap-3">
+                            <span>🔥</span> Bring On the Bonus Question!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- End-of-Game Celebration Certificate -->
+            <div id="victory-screen" class="hidden bg-white rounded-3xl p-6 sm:p-10 card-shadow border-4 border-amber-400 text-center animate-pop">
+                <div class="text-7xl sm:text-8xl mb-4 animate-float">🏆</div>
+                <span class="bg-amber-100 text-amber-800 font-extrabold px-4 py-1.5 rounded-full text-sm uppercase tracking-wider border border-amber-300">
+                    Mission Accomplished!
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-fun font-extrabold text-sky-700 mt-3 mb-2">
+                    Super Time Detective!
+                </h2>
+                <p class="text-lg sm:text-xl font-bold text-slate-600 max-w-xl mx-auto mb-6">
+                    Amazing teamwork! You beat the Surprise Bonus Round and mastered Past Continuous + <span class="text-amber-600 font-extrabold">WHEN</span> + Simple Past!
+                </p>
+
+                <!-- Final Score Card -->
+                <div class="bg-gradient-to-br from-amber-50 to-sky-50 border-4 border-amber-300 rounded-3xl p-6 max-w-md mx-auto mb-8">
+                    <p class="text-sm font-extrabold text-slate-500 uppercase">Final Class Score (with Bonus!)</p>
+                    <p class="text-5xl font-fun font-extrabold text-amber-600 my-2"><span id="final-score">120</span> / 120</p>
+                    <div id="star-rating" class="text-4xl tracking-widest mt-2">⭐⭐⭐⭐⭐</div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="restartGame()" class="bubble-btn bg-emerald-500 hover:bg-emerald-600 text-white font-fun font-extrabold text-xl px-8 py-4 rounded-2xl border-2 border-emerald-700 flex items-center gap-2">
+                        <span>🔄</span> Play Again!
+                    </button>
+                    <button onclick="switchTab('lesson')" class="bubble-btn bg-sky-500 hover:bg-sky-600 text-white font-fun font-extrabold text-xl px-8 py-4 rounded-2xl border-2 border-sky-700 flex items-center gap-2">
+                        <span>📘</span> Review Lesson
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // =========================================================
+        // 1. WEB AUDIO SOUND EFFECTS (NO EXTERNAL URLS NEEDED)
+        // =========================================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            btn.className = soundEnabled
+                ? 'bubble-btn p-2.5 rounded-2xl bg-purple-100 text-purple-700 border-2 border-purple-300 text-xl'
+                : 'bubble-btn p-2.5 rounded-2xl bg-slate-200 text-slate-500 border-2 border-slate-300 text-xl';
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    // Happy rising arpeggio
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    // Gentle low boop
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'win') {
+                    const fanfare = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    fanfare.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.22, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.12);
+                        osc.stop(now + idx * 0.12 + 0.35);
+                    });
+                } else if (type === 'surprise') {
+                    // Playful record-scratch / surprise boing sound!
+                    const notes = [600, 420, 750, 950];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+                        gain.gain.setValueAtTime(0.15, now + idx * 0.09);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.18);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.09);
+                        osc.stop(now + idx * 0.09 + 0.18);
+                    });
+                }
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        // =========================================================
+        // 2. LESSON DATA & INTERACTIVE CARDS
+        // =========================================================
+        const lessonExamples = {
+            aff: [
+                {
+                    emoji: "📖 ➡️ 📱",
+                    html: `I <span class="text-sky-600 underline decoration-wavy">was reading</span> a book <span class="bg-amber-200 px-1.5 rounded">when</span> the phone <span class="text-rose-600 underline">rang</span>.`,
+                    plain: "I was reading a book when the phone rang."
+                },
+                {
+                    emoji: "🐕🌳 ➡️ 🐿️",
+                    html: `We <span class="text-sky-600 underline decoration-wavy">were walking</span> in the park <span class="bg-amber-200 px-1.5 rounded">when</span> we <span class="text-rose-600 underline">saw</span> a squirrel.`,
+                    plain: "We were walking in the park when we saw a squirrel."
+                },
+                {
+                    emoji: "🍳🥞 ➡️ 🚪🔔",
+                    html: `She <span class="text-sky-600 underline decoration-wavy">was cooking</span> breakfast <span class="bg-amber-200 px-1.5 rounded">when</span> the doorbell <span class="text-rose-600 underline">rang</span>.`,
+                    plain: "She was cooking breakfast when the doorbell rang."
+                }
+            ],
+            neg: [
+                {
+                    emoji: "😴❌ ➡️ 🏠👩",
+                    html: `They <span class="text-rose-600 underline decoration-wavy">weren't sleeping</span> <span class="bg-amber-200 px-1.5 rounded">when</span> Mom <span class="text-indigo-600 underline">came</span> home.`,
+                    plain: "They weren't sleeping when Mom came home."
+                },
+                {
+                    emoji: "📺❌ ➡️ 💡⚡",
+                    html: `He <span class="text-rose-600 underline decoration-wavy">wasn't watching</span> TV <span class="bg-amber-200 px-1.5 rounded">when</span> the lights <span class="text-indigo-600 underline">went</span> out.`,
+                    plain: "He wasn't watching TV when the lights went out."
+                },
+                {
+                    emoji: "🧥❌ ➡️ ❄️🌨️",
+                    html: `I <span class="text-rose-600 underline decoration-wavy">wasn't wearing</span> a coat <span class="bg-amber-200 px-1.5 rounded">when</span> it <span class="text-indigo-600 underline">started</span> to snow.`,
+                    plain: "I wasn't wearing a coat when it started to snow."
+                }
+            ],
+            qa: [
+                {
+                    emoji: "⚽ ➡️ 🌧️",
+                    qHtml: `<span class="text-amber-600">Was</span> he <span class="text-sky-600">playing</span> football <span class="bg-amber-200 px-1.5 rounded">when</span> it <span class="text-rose-600">started</span> to rain?`,
+                    answer: "✅ Yes, he was.  /  ❌ No, he wasn't.",
+                    plain: "Was he playing football when it started to rain? Yes, he was."
+                },
+                {
+                    emoji: "🎨🖌️ ➡️ 👩‍🏫",
+                    qHtml: `<span class="text-amber-600">Were</span> you <span class="text-sky-600">drawing</span> a picture <span class="bg-amber-200 px-1.5 rounded">when</span> the teacher <span class="text-rose-600">arrived</span>?`,
+                    answer: "✅ Yes, I was.  /  ❌ No, I wasn't.",
+                    plain: "Were you drawing a picture when the teacher arrived? Yes, I was."
+                },
+                {
+                    emoji: "🏊‍♂️ ➡️ 🦈",
+                    qHtml: `<span class="text-amber-600">Were</span> they <span class="text-sky-600">swimming</span> <span class="bg-amber-200 px-1.5 rounded">when</span> they <span class="text-rose-600">saw</span> a dolphin?`,
+                    answer: "✅ Yes, they were.  /  ❌ No, they weren't.",
+                    plain: "Were they swimming when they saw a dolphin? Yes, they were."
+                }
+            ]
+        };
+
+        const cardIndex = { aff: 0, neg: 0, qa: 0 };
+
+        function renderLessonCards() {
+            // Affirmative
+            const aff = lessonExamples.aff[cardIndex.aff];
+            document.getElementById('aff-emoji').textContent = aff.emoji;
+            document.getElementById('aff-sentence').innerHTML = aff.html;
+            document.getElementById('aff-counter').textContent = `${cardIndex.aff + 1} / ${lessonExamples.aff.length}`;
+
+            // Negative
+            const neg = lessonExamples.neg[cardIndex.neg];
+            document.getElementById('neg-emoji').textContent = neg.emoji;
+            document.getElementById('neg-sentence').innerHTML = neg.html;
+            document.getElementById('neg-counter').textContent = `${cardIndex.neg + 1} / ${lessonExamples.neg.length}`;
+
+            // Q&A
+            const qa = lessonExamples.qa[cardIndex.qa];
+            document.getElementById('qa-emoji').textContent = qa.emoji;
+            document.getElementById('qa-question').innerHTML = qa.qHtml;
+            document.getElementById('qa-answer').textContent = qa.answer;
+            document.getElementById('qa-counter').textContent = `${cardIndex.qa + 1} / ${lessonExamples.qa.length}`;
+            // Reset reveal button
+            document.getElementById('reveal-qa-btn').classList.remove('hidden');
+            document.getElementById('qa-answer').classList.add('hidden');
+        }
+
+        function nextExample(type) {
+            playTone('click');
+            cardIndex[type] = (cardIndex[type] + 1) % lessonExamples[type].length;
+            renderLessonCards();
+        }
+
+        function revealQAAnswer() {
+            playTone('correct');
+            document.getElementById('reveal-qa-btn').classList.add('hidden');
+            document.getElementById('qa-answer').classList.remove('hidden');
+        }
+
+        function speakCard(type) {
+            playTone('click');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const text = lessonExamples[type][cardIndex[type]].plain;
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.92;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // =========================================================
+        // 3. NAVIGATION TABS
+        // =========================================================
+        function switchTab(tab) {
+            playTone('click');
+            const lessonSec = document.getElementById('section-lesson');
+            const gameSec = document.getElementById('section-game');
+            const tabLesson = document.getElementById('tab-lesson');
+            const tabGame = document.getElementById('tab-game');
+
+            if (tab === 'lesson') {
+                lessonSec.classList.remove('hidden');
+                gameSec.classList.add('hidden');
+                tabLesson.className = 'bubble-btn px-4 sm:px-5 py-2.5 rounded-2xl font-fun font-bold text-base sm:text-lg bg-sky-500 text-white border-2 border-sky-600 flex items-center gap-2';
+                tabGame.className = 'bubble-btn px-4 sm:px-5 py-2.5 rounded-2xl font-fun font-bold text-base sm:text-lg bg-white text-slate-700 border-2 border-slate-300 hover:bg-amber-50 flex items-center gap-2';
+            } else {
+                lessonSec.classList.add('hidden');
+                gameSec.classList.remove('hidden');
+                tabGame.className = 'bubble-btn px-4 sm:px-5 py-2.5 rounded-2xl font-fun font-bold text-base sm:text-lg bg-amber-400 text-slate-900 border-2 border-amber-600 flex items-center gap-2';
+                tabLesson.className = 'bubble-btn px-4 sm:px-5 py-2.5 rounded-2xl font-fun font-bold text-base sm:text-lg bg-white text-slate-700 border-2 border-slate-300 hover:bg-sky-50 flex items-center gap-2';
+                if (currentQIndex === 0 && !gameStarted) {
+                    startGame();
+                }
+            }
+        }
+
+        // =========================================================
+        // 4. CLASSROOM GAME QUESTIONS (10 VARIED CHALLENGES)
+        // =========================================================
+        const questions = [
+            // --- ROUND 1: PICTURE CLUES (MULTIPLE CHOICE) ---
+            {
+                round: "Round 1: Picture Clues",
+                type: "mc",
+                formTag: "➕ Affirmative (+)",
+                formColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                emoji: "📺 ➡️ ⚡",
+                instruction: "Choose the correct Past Continuous verb!",
+                prompt: `I ________ TV <span class="bg-amber-200 px-2 rounded">when</span> the electricity went out.`,
+                options: ["was watching", "were watching", "watched"],
+                correct: 0,
+                explanation: `With "I", we use <strong>was + verb-ing</strong> ("was watching") for the long action!`
+            },
+            {
+                round: "Round 1: Picture Clues",
+                type: "mc",
+                formTag: "➕ Affirmative (+)",
+                formColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                emoji: "🚲 ➡️ 🐶",
+                instruction: "What happened after 'WHEN'? Choose Simple Past!",
+                prompt: `They were riding their bikes <span class="bg-amber-200 px-2 rounded">when</span> a dog ________ across the road.`,
+                options: ["was running", "ran", "running"],
+                correct: 1,
+                explanation: `After <strong>WHEN</strong>, we use Simple Past (V²) for the sudden short action: <strong>ran</strong>!`
+            },
+            {
+                round: "Round 1: Picture Clues",
+                type: "mc",
+                formTag: "➖ Negative (-)",
+                formColor: "bg-rose-100 text-rose-800 border-rose-300",
+                emoji: "🎮❌ ➡️ 👩‍🏫",
+                instruction: "Make it Negative (-)! Choose the right form.",
+                prompt: `We ________ video games <span class="bg-amber-200 px-2 rounded">when</span> the teacher entered the class.`,
+                options: ["wasn't playing", "weren't playing", "didn't playing"],
+                correct: 1,
+                explanation: `With "We", the negative Past Continuous form is <strong>weren't + verb-ing</strong> ("weren't playing").`
+            },
+            {
+                round: "Round 1: Picture Clues",
+                type: "mc",
+                formTag: "❓ Question (?)",
+                formColor: "bg-amber-100 text-amber-800 border-amber-300",
+                emoji: "🍕 ➡️ 🔔",
+                instruction: "Complete the Question!",
+                prompt: `________ Sarah eating pizza <span class="bg-amber-200 px-2 rounded">when</span> the bell rang?`,
+                options: ["Were", "Did", "Was"],
+                correct: 2,
+                explanation: `Sarah = She (1 person), so we start the question with <strong>Was</strong>!`
+            },
+
+            // --- ROUND 2: SENTENCE BUILDER (TAP WORD TILES) ---
+            {
+                round: "Round 2: Sentence Builder",
+                type: "builder",
+                formTag: "➕ Affirmative (+)",
+                formColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                emoji: "🎸 ➡️ 🚪",
+                instruction: "Tap the words in the right order!",
+                prompt: `Build the Affirmative (+) sentence:`,
+                words: ["He", "was", "playing", "guitar", "when", "Dad", "arrived."],
+                explanation: `Great job! <strong>He was playing guitar</strong> (Long) + <strong>when Dad arrived</strong> (Short).`
+            },
+            {
+                round: "Round 2: Sentence Builder",
+                type: "builder",
+                formTag: "➖ Negative (-)",
+                formColor: "bg-rose-100 text-rose-800 border-rose-300",
+                emoji: "📚❌ ➡️ 💥",
+                instruction: "Tap the words in the right order!",
+                prompt: `Build the Negative (-) sentence:`,
+                words: ["She", "wasn't", "studying", "when", "the", "glass", "broke."],
+                explanation: `Awesome! <strong>She wasn't studying</strong> (Negative) + <strong>when the glass broke</strong>.`
+            },
+            {
+                round: "Round 2: Sentence Builder",
+                type: "builder",
+                formTag: "❓ Question (?)",
+                formColor: "bg-amber-100 text-amber-800 border-amber-300",
+                emoji: "🏃‍♂️ ➡️ 🌧️",
+                instruction: "Tap the words to ask a Question!",
+                prompt: `Build the Question (?):`,
+                words: ["Were", "you", "running", "when", "it", "started", "to rain?"],
+                explanation: `Super! Questions start with <strong>Were you running</strong> + <strong>when it started to rain?</strong>`
+            },
+
+            // --- ROUND 3: DETECTIVE Q&A & FIX-IT ---
+            {
+                round: "Round 3: Detective Q&A",
+                type: "mc",
+                formTag: "❓ Question & Answer",
+                formColor: "bg-purple-100 text-purple-800 border-purple-300",
+                emoji: "😴 ➡️ ⏰",
+                instruction: "Pick the matching Short Answer!",
+                prompt: `Q: "Was Tom sleeping when the alarm rang?"<br><span class="text-emerald-600 text-xl">✅ Yes, ...</span>`,
+                options: ["Yes, he did.", "Yes, he was.", "Yes, he were."],
+                correct: 1,
+                explanation: `Questions starting with <strong>Was he...</strong> are answered with <strong>Yes, he was.</strong>`
+            },
+            {
+                round: "Round 3: Detective Q&A",
+                type: "mc",
+                formTag: "❓ Question & Answer",
+                formColor: "bg-purple-100 text-purple-800 border-purple-300",
+                emoji: "🏊‍♀️❌ ➡️ 📸",
+                instruction: "Pick the matching Negative Short Answer!",
+                prompt: `Q: "Were the kids swimming when you took the photo?"<br><span class="text-rose-600 text-xl">❌ No, ...</span>`,
+                options: ["No, they wasn't.", "No, they didn't.", "No, they weren't."],
+                correct: 2,
+                explanation: `The kids = they, so the negative short answer is <strong>No, they weren't.</strong>`
+            },
+            {
+                round: "Round 3: Detective Fix-It",
+                type: "mc",
+                formTag: "🕵️‍♂️ Detective Fix-It",
+                formColor: "bg-indigo-100 text-indigo-800 border-indigo-300",
+                emoji: "🎂 ➡️ 🎶",
+                instruction: "Spot the BEST complete sentence!",
+                prompt: `Which sentence has NO grammar mistakes?`,
+                options: [
+                    "We was eating cake when she came.",
+                    "We were eating cake when she came.",
+                    "We were eat cake when she coming."
+                ],
+                correct: 1,
+                explanation: `<strong>We were eating cake</strong> (Past Continuous) + <strong>when she came</strong> (Simple Past) is 100% correct!`
+            },
+
+            // --- SURPRISE 11TH BOSS / BONUS QUESTION! ---
+            {
+                round: "🔥 SURPRISE BONUS ROUND!",
+                type: "builder",
+                isBonus: true,
+                formTag: "🌟 FINAL BOSS QUESTION (+20 PTS!)",
+                formColor: "bg-amber-200 text-amber-900 border-amber-500",
+                emoji: "🦖🦕 ➡️ 🏫🎒",
+                instruction: "One last challenge! Tap the words to build the crazy story!",
+                prompt: `Build the Final Bonus Sentence:`,
+                words: ["We", "were", "studying", "English", "when", "a", "dinosaur", "walked", "in!"],
+                explanation: `UNBELIEVABLE! <strong>We were studying English</strong> (Past Continuous) + <strong>when a dinosaur walked in!</strong> (Simple Past). You are true grammar champions!`
+            }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let gameStarted = false;
+        let answeredCurrent = false;
+        let fakeoutTimer = null;
+
+        // Sentence Builder state
+        let builderPool = [];
+        let builderSelected = [];
+
+        function startGame() {
+            if (fakeoutTimer) clearTimeout(fakeoutTimer);
+            gameStarted = true;
+            currentQIndex = 0;
+            score = 0;
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('fakeout-screen').classList.add('hidden');
+            document.getElementById('game-hud').classList.remove('hidden');
+            document.getElementById('question-card').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function restartGame() {
+            playTone('click');
+            startGame();
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = questions[currentQIndex];
+            const regularTotal = 10;
+
+            // Update HUD
+            document.getElementById('round-badge').textContent = q.round;
+            if (q.isBonus) {
+                document.getElementById('question-counter').textContent = `BONUS QUESTION (+20 pts!)`;
+                document.getElementById('progress-bar').style.width = `100%`;
+                document.getElementById('progress-bar').className = 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 h-full rounded-full transition-all duration-500';
+            } else {
+                document.getElementById('question-counter').textContent = `Question ${currentQIndex + 1} of ${regularTotal}`;
+                document.getElementById('progress-bar').style.width = `${((currentQIndex + 1) / regularTotal) * 100}%`;
+                document.getElementById('progress-bar').className = 'bg-gradient-to-r from-emerald-400 to-sky-500 h-full rounded-full transition-all duration-500';
+            }
+            document.getElementById('score-display').textContent = score;
+
+            // Update Card Header
+            const tag = document.getElementById('q-type-tag');
+            tag.textContent = q.formTag;
+            tag.className = `px-4 py-1 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-3 border ${q.formColor}`;
+
+            document.getElementById('q-emoji').textContent = q.emoji;
+            document.getElementById('q-instruction').textContent = q.instruction;
+            document.getElementById('q-prompt').innerHTML = q.prompt;
+
+            // Hide feedback box
+            const fb = document.getElementById('feedback-box');
+            fb.classList.add('hidden');
+
+            const area = document.getElementById('interaction-area');
+            area.innerHTML = '';
+
+            if (q.type === 'mc') {
+                renderMultipleChoice(q, area);
+            } else if (q.type === 'builder') {
+                renderSentenceBuilder(q, area);
+            }
+        }
+
+        function renderMultipleChoice(q, container) {
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4';
+
+            const letters = ['A', 'B', 'C'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `mc-opt-${idx}`;
+                btn.className = 'bubble-btn bg-sky-50 hover:bg-sky-100 text-slate-800 font-extrabold text-lg sm:text-xl p-5 rounded-2xl border-3 border-sky-300 flex items-center justify-center gap-3 text-center transition';
+                btn.innerHTML = `<span class="w-8 h-8 rounded-full bg-sky-500 text-white font-fun text-base flex items-center justify-center shrink-0">${letters[idx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => checkMultipleChoice(idx);
+                grid.appendChild(btn);
+            });
+
+            container.appendChild(grid);
+        }
+
+        function checkMultipleChoice(selectedIdx) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const q = questions[currentQIndex];
+            const isCorrect = selectedIdx === q.correct;
+
+            // Style buttons
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`mc-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'bg-emerald-500 text-white font-extrabold text-lg sm:text-xl p-5 rounded-2xl border-4 border-emerald-700 flex items-center justify-center gap-3 shadow-lg scale-105 transition';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'bg-rose-500 text-white font-extrabold text-lg sm:text-xl p-5 rounded-2xl border-4 border-rose-700 flex items-center justify-center gap-3 animate-shake opacity-90';
+                } else {
+                    btn.className = 'bg-slate-100 text-slate-400 font-extrabold text-lg sm:text-xl p-5 rounded-2xl border-2 border-slate-200 flex items-center justify-center gap-3 opacity-60';
+                }
+            });
+
+            showFeedback(isCorrect, q.explanation);
+        }
+
+        function renderSentenceBuilder(q, container) {
+            // Shuffle words deterministically so it's never already solved
+            builderSelected = [];
+            builderPool = q.words.map((word, index) => ({ id: index, word, used: false }));
+            // Simple shuffle
+            for (let i = builderPool.length - 1; i > 0; i--) {
+                const j = (i * 3 + 1) % (i + 1);
+                [builderPool[i], builderPool[j]] = [builderPool[j], builderPool[i]];
+            }
+
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <!-- Answer Drop Zone -->
+                    <div id="builder-answer-zone" class="min-h-[76px] bg-amber-50 border-3 border-dashed border-amber-400 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-center gap-2">
+                        <span class="text-amber-600/70 font-bold text-base">Tap the blue word tiles below to build the sentence...</span>
+                    </div>
+
+                    <!-- Word Bank -->
+                    <div id="builder-pool-zone" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 py-2">
+                    </div>
+
+                    <!-- Builder Controls -->
+                    <div id="builder-controls" class="flex justify-center gap-3 pt-2">
+                        <button onclick="clearBuilder()" class="bubble-btn bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-2.5 rounded-xl border border-slate-400 text-base">
+                            🧹 Clear
+                        </button>
+                        <button id="check-builder-btn" onclick="checkBuilderAnswer()" disabled class="bubble-btn bg-emerald-500 disabled:bg-slate-300 disabled:text-slate-500 text-white font-fun font-bold px-7 py-2.5 rounded-xl border-2 border-emerald-700 disabled:border-slate-400 text-lg">
+                            ✅ Check Sentence
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            updateBuilderUI();
+        }
+
+        function updateBuilderUI() {
+            const answerZone = document.getElementById('builder-answer-zone');
+            const poolZone = document.getElementById('builder-pool-zone');
+            const checkBtn = document.getElementById('check-builder-btn');
+
+            // Render selected words
+            if (builderSelected.length === 0) {
+                answerZone.innerHTML = `<span class="text-amber-600/70 font-bold text-base">Tap the blue word tiles below to build the sentence...</span>`;
+            } else {
+                answerZone.innerHTML = '';
+                builderSelected.forEach((item, idx) => {
+                    const chip = document.createElement('button');
+                    chip.disabled = answeredCurrent;
+                    chip.className = 'bubble-btn bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-lg sm:text-xl px-4 py-2 rounded-xl border-2 border-amber-600 animate-pop';
+                    chip.textContent = item.word;
+                    chip.onclick = () => removeBuilderWord(idx);
+                    answerZone.appendChild(chip);
+                });
+            }
+
+            // Render pool words
+            poolZone.innerHTML = '';
+            builderPool.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.disabled = item.used || answeredCurrent;
+                if (item.used) {
+                    btn.className = 'bg-slate-100 text-slate-300 font-extrabold text-lg sm:text-xl px-4 py-2.5 rounded-xl border-2 border-slate-200 cursor-default';
+                } else {
+                    btn.className = 'bubble-btn bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-lg sm:text-xl px-4 py-2.5 rounded-xl border-2 border-sky-700';
+                }
+                btn.textContent = item.word;
+                btn.onclick = () => selectBuilderWord(item.id);
+                poolZone.appendChild(btn);
+            });
+
+            if (checkBtn) {
+                checkBtn.disabled = builderSelected.length !== builderPool.length || answeredCurrent;
+            }
+        }
+
+        function selectBuilderWord(id) {
+            if (answeredCurrent) return;
+            playTone('click');
+            const item = builderPool.find(w => w.id === id);
+            if (item && !item.used) {
+                item.used = true;
+                builderSelected.push(item);
+                updateBuilderUI();
+            }
+        }
+
+        function removeBuilderWord(selectedIdx) {
+            if (answeredCurrent) return;
+            playTone('click');
+            const removed = builderSelected.splice(selectedIdx, 1)[0];
+            const poolItem = builderPool.find(w => w.id === removed.id);
+            if (poolItem) poolItem.used = false;
+            updateBuilderUI();
+        }
+
+        function clearBuilder() {
+            if (answeredCurrent) return;
+            playTone('click');
+            builderSelected = [];
+            builderPool.forEach(w => w.used = false);
+            updateBuilderUI();
+        }
+
+        function checkBuilderAnswer() {
+            if (answeredCurrent) return;
+            const q = questions[currentQIndex];
+            const userSentence = builderSelected.map(w => w.word).join(' ');
+            const correctSentence = q.words.join(' ');
+            const isCorrect = userSentence === correctSentence;
+
+            if (!isCorrect) {
+                // Allow retry if wrong, or show correct order
+                playTone('wrong');
+                const answerZone = document.getElementById('builder-answer-zone');
+                answerZone.classList.add('animate-shake', 'border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    answerZone.classList.remove('animate-shake', 'border-rose-500', 'bg-rose-50');
+                }, 500);
+
+                // Show helpful hint
+                answeredCurrent = true;
+                document.getElementById('builder-controls').classList.add('hidden');
+                updateBuilderUI();
+                showFeedback(false, `Correct order: <strong>"${correctSentence}"</strong><br>${q.explanation}`);
+            } else {
+                answeredCurrent = true;
+                document.getElementById('builder-controls').classList.add('hidden');
+                updateBuilderUI();
+                showFeedback(true, q.explanation);
+            }
+        }
+
+        function showFeedback(isCorrect, explanationHtml) {
+            const q = questions[currentQIndex];
+            const fb = document.getElementById('feedback-box');
+            const title = document.getElementById('feedback-title');
+            const detail = document.getElementById('feedback-detail');
+            const nextBtn = document.getElementById('next-q-btn');
+
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+
+            if (isCorrect) {
+                playTone('correct');
+                score += q.isBonus ? 20 : 10;
+                document.getElementById('score-display').textContent = score;
+                fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                const praises = ["🌟 Awesome Job, Detective!", "🎉 Super Teamwork!", "🚀 Brilliant Answer!", "⭐ Spot On!"];
+                title.textContent = q.isBonus ? "🏆 BONUS MASTERED! +20 POINTS!" : praises[currentQIndex % praises.length];
+            } else {
+                playTone('wrong');
+                fb.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                title.textContent = "💡 Good Try! Let's Check the Clue:";
+            }
+
+            detail.innerHTML = explanationHtml;
+
+            if (currentQIndex === 9) {
+                // Right after Question 10 -> lead into the Fake-Out Ending!
+                nextBtn.innerHTML = `<span>Finish Game</span> <span>🏁</span>`;
+            } else if (currentQIndex === questions.length - 1) {
+                nextBtn.innerHTML = `<span>Claim Real Trophy</span> <span>🏆</span>`;
+            } else {
+                nextBtn.innerHTML = `<span>Next Question</span> <span>➡️</span>`;
+            }
+        }
+
+        function nextQuestion() {
+            playTone('click');
+            if (currentQIndex === 9) {
+                // Trigger the playful Fake-Out Ending after Question 10!
+                triggerFakeOutEnding();
+                return;
+            }
+            currentQIndex++;
+            if (currentQIndex < questions.length) {
+                renderQuestion();
+            } else {
+                showVictoryScreen();
+            }
+        }
+
+        function triggerFakeOutEnding() {
+            playTone('win');
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('question-card').classList.add('hidden');
+
+            const fakeoutScreen = document.getElementById('fakeout-screen');
+            const phase1 = document.getElementById('fakeout-phase-1');
+            const phase2 = document.getElementById('fakeout-phase-2');
+
+            phase1.classList.remove('hidden');
+            phase2.classList.add('hidden');
+            fakeoutScreen.classList.remove('hidden');
+
+            // After 2.2 seconds, interrupt with the playful surprise!
+            fakeoutTimer = setTimeout(() => {
+                playTone('surprise');
+                phase2.classList.remove('hidden');
+            }, 2200);
+        }
+
+        function startBonusQuestion() {
+            playTone('click');
+            document.getElementById('fakeout-screen').classList.add('hidden');
+            document.getElementById('game-hud').classList.remove('hidden');
+            document.getElementById('question-card').classList.remove('hidden');
+            currentQIndex = 10; // Jump to the 11th Bonus Question
+            renderQuestion();
+        }
+
+        function showVictoryScreen() {
+            playTone('win');
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('question-card').classList.add('hidden');
+            document.getElementById('fakeout-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            const stars = score >= 100 ? '⭐⭐⭐⭐⭐' : score >= 80 ? '⭐⭐⭐⭐' : '⭐⭐⭐';
+            document.getElementById('star-rating').textContent = stars;
+
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6'];
+            for (let i = 0; i < 65; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti-piece rounded-sm';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                conf.style.animationDelay = (Math.random() * 0.8) + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4500);
+            }
+        }
+
+        // Initialize Lesson Cards on Load
+        window.onload = function() {
+            renderLessonCards();
+        };
+    </script>
+</body>
+</html>
